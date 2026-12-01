@@ -116,4 +116,4 @@ A avaliação de sentimentos permite comparar as previsões com um gabarito huma
 - [TMDB — endpoint de reviews](https://developer.themoviedb.org/reference/movie-reviews)
 - [Google Gemini API](https://ai.google.dev/gemini-api/docs)
 - [LangChain](https://docs.langchain.com/oss/python/langchain/overview)
-- [LangGraph](
+- [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
