@@ -1,4 +1,4 @@
-CineCrítica
+# CineCrítica
 
 **Qual filme combina com o que você quer assistir hoje?**
 
