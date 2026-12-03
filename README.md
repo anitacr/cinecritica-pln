@@ -6,6 +6,8 @@ O CineCrítica é um projeto de Processamento de Linguagem Natural desenvolvido 
 
 O projeto utiliza dados e reviews obtidos exclusivamente pela API do TMDB, análise de sentimentos com Gemini, recuperação de informação com RAG e um agente LangChain com memória de conversa. Os resultados também são apresentados em fichas visuais produzidas com Pillow.
 
+[Abrir o notebook no Google Colab](https://colab.research.google.com/github/anitacr/cinecritica-pln/blob/main/CineCritica.ipynb)
+
 ## O que o projeto faz
 
 - Consulta ficha técnica, sinopse, nota, capa e disponibilidade em streaming por país.
@@ -74,16 +76,31 @@ As credenciais são lidas pelos segredos do Colab ou por variáveis de ambiente;
 Depois de executar as células de definição, a pesquisa pode ser feita em uma linha:
 
 ```python
-resultado = pesquisar_filme("The Batman", ano=2022, idioma="en-US", limite=50)
+resultado = pesquisar_filme("The Batman", ano=2022)
 ```
 
-O parâmetro `limite` indica a quantidade máxima solicitada. A API pode disponibilizar menos textos. O idioma da consulta é explícito; a coleta não mistura automaticamente reviews de idiomas diferentes.
+Por padrão:
 
-Para comparar dois resultados:
+- `idiomas=("pt-BR", "en-US")` reúne as consultas em português e inglês.
+- `limite=None` percorre todas as páginas disponíveis nesses idiomas.
+- `pais="BR"` define o país utilizado na consulta de streaming.
+
+O título é obrigatório. O ano auxilia a identificação, e o ID do TMDB pode ser informado em casos ambíguos.
+
+Para uma execução menor:
 
 ```python
-filme_1 = pesquisar_filme("The Dark Knight", ano=2008, idioma="en-US", limite=50)
-filme_2 = pesquisar_filme("The Batman", ano=2022, idioma="en-US", limite=50)
+resultado = pesquisar_filme("The Batman", ano=2022, limite=20)
+```
+
+O limite corresponde ao **total de reviews únicas por filme**, somando os idiomas, com prioridade para português. A API pode disponibilizar menos textos que o limite solicitado.
+Para comparar dois resultados:
+
+## Comparar dois filmes
+
+```python
+filme_1 = pesquisar_filme("The Dark Knight", ano=2008)
+filme_2 = pesquisar_filme("The Batman", ano=2022)
 
 assistente = criar_assistente(filme_1, filme_2)
 
